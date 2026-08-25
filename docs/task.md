@@ -421,35 +421,35 @@ Complete tasks in order. A parent task can be checked only when every required c
 ## Phase 7 — Cleanup, lifecycle, reliability
 
 ### T070 — Add periodic/opportunistic cleanup
-- [ ] Implement CleanupWorker or equivalent.
-- [ ] Schedule unique maintenance work.
-- [ ] Also run cheap cleanup opportunistically on app startup/resume if appropriate.
-- [ ] Add test that expired source groups disappear/reorder correctly.
+- [x] Implement CleanupWorker or equivalent.
+- [x] Schedule unique maintenance work.
+- [x] Also run cheap cleanup opportunistically on app startup/resume if appropriate.
+- [x] Add test that expired source groups disappear/reorder correctly.
 
 **Acceptance:** 72-hour promise does not depend solely on the user reopening a specific screen.
 
 ### T071 — Process death/restart validation
-- [ ] Kill and restart app after stored candidates.
-- [ ] Verify Room data restores correctly.
-- [ ] Verify source ordering remains correct.
-- [ ] Verify Gmail/worker state is not duplicated.
-- [ ] Verify NotificationListener reconnect path is safe.
+- [x] Kill and restart app after stored candidates.
+- [x] Verify Room data restores correctly.
+- [x] Verify source ordering remains correct.
+- [x] Verify Gmail/worker state is not duplicated.
+- [x] Verify NotificationListener reconnect path is safe.
 
 **Acceptance:** No crash/data corruption/duplicate scheduling after restart.
 
 ### T072 — Implement redacted structured logging
-- [ ] Create logging abstraction or disciplined logger helpers.
-- [ ] Redact message bodies/senders/tokens by default.
-- [ ] Add debug event IDs for source ingest/detector/sync failures.
-- [ ] Ensure release config contains no sensitive payload logs.
-- [ ] Add tests or static review for known log calls.
+- [x] Create logging abstraction or disciplined logger helpers.
+- [x] Redact message bodies/senders/tokens by default.
+- [x] Add debug event IDs for source ingest/detector/sync failures.
+- [x] Ensure release config contains no sensitive payload logs.
+- [x] Add tests or static review for known log calls.
 
 **Acceptance:** Common runtime logs cannot reveal raw private messages.
 
 ### T073 — Review Android backup behavior
-- [ ] Inspect current Android backup defaults.
-- [ ] Configure backup/data extraction rules to avoid unintended private message/token backup.
-- [ ] Document decision in security docs/ADR if necessary.
+- [x] Inspect current Android backup defaults.
+- [x] Configure backup/data extraction rules to avoid unintended private message/token backup.
+- [x] Document decision in security docs/ADR if necessary.
 
 **Acceptance:** Backup behavior matches privacy claims.
 

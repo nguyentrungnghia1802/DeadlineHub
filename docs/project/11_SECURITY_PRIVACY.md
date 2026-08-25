@@ -51,11 +51,20 @@ Debug:
 - same defaults;
 - explicit temporary sensitive diagnostics only during development and never committed enabled.
 
+The checked-in `AndroidRedactedLogger` hashes diagnostic values and replaces throwable details
+with their class name. Notification and Gmail worker failures therefore retain event IDs for
+debugging without logging message bodies, sender addresses, response bodies, or bearer tokens.
+
 ## 6. Export/backup
 
 Do not implement message export or cloud backup in MVP.
 
 Review Android backup behavior so private database/token material is not unintentionally exported. Configure backup rules appropriately.
+
+The manifest disables backup and both legacy/cloud backup rule files exclude the application
+root for cloud backup and device transfer. This keeps the Room database and any future
+credential material out of automatic export; candidate expiry remains an independent 72-hour
+local retention guarantee.
 
 ## 7. Network security
 

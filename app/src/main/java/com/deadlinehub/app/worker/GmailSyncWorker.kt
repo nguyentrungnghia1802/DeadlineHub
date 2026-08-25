@@ -11,12 +11,19 @@ class GmailSyncWorker(appContext: Context, workerParameters: WorkerParameters) :
     override suspend fun doWork(): Result {
         val controller =
             (applicationContext as DeadlineHubApplication).container.gmailAccountController
+        val logger = (applicationContext as DeadlineHubApplication).container.logger
         return when (controller.syncNow()) {
             is GmailSyncOutcome.Success,
             is GmailSyncOutcome.RequiresAuthentication,
-            is GmailSyncOutcome.Failure -> Result.success()
+            is GmailSyncOutcome.Failure -> {
+                logger.debug("gmail_sync_finished")
+                Result.success()
+            }
 
-            is GmailSyncOutcome.Retry -> Result.retry()
+            is GmailSyncOutcome.Retry -> {
+                logger.debug("gmail_sync_retry")
+                Result.retry()
+            }
         }
     }
 }

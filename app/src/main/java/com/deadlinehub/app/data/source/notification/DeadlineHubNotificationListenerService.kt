@@ -22,9 +22,13 @@ class DeadlineHubNotificationListenerService : NotificationListenerService() {
         CoroutineScope(
             SupervisorJob() + Dispatchers.Default +
                 CoroutineExceptionHandler { _, throwable ->
-                    // Release safe logging boundary
+                    logger.error("notification_listener_scope_failure", throwable)
                 }
         )
+
+    private val logger by lazy {
+        (application as DeadlineHubApplication).container.logger
+    }
 
     private val pipeline: NotificationIngestionPipeline by lazy {
         (application as DeadlineHubApplication).container.notificationPipeline
@@ -46,6 +50,8 @@ class DeadlineHubNotificationListenerService : NotificationListenerService() {
         serviceScope.launch {
             runCatching {
                 pipeline.processNotification(rawData)
+            }.onFailure { throwable ->
+                logger.error("notification_ingest_failure", throwable)
             }
         }
     }

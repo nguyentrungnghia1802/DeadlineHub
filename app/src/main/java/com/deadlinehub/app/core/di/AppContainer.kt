@@ -1,6 +1,8 @@
 package com.deadlinehub.app.core.di
 
 import android.content.Context
+import com.deadlinehub.app.core.logging.AndroidRedactedLogger
+import com.deadlinehub.app.core.logging.RedactedLogger
 import com.deadlinehub.app.core.time.AppClock
 import com.deadlinehub.app.core.time.SystemAppClock
 import com.deadlinehub.app.data.db.DatabaseFactory
@@ -21,6 +23,7 @@ import com.deadlinehub.app.worker.DeadlineHubWorkerFactory
 import com.deadlinehub.app.worker.GmailSyncWorker
 
 interface AppContainer {
+    val logger: RedactedLogger
     val clock: AppClock
     val database: DeadlineHubDatabase
     val databaseFactory: DatabaseFactory
@@ -35,6 +38,7 @@ interface AppContainer {
 
 class DefaultAppContainer private constructor(private val applicationContext: Context) :
     AppContainer {
+    override val logger: RedactedLogger = AndroidRedactedLogger()
     override val clock: AppClock = SystemAppClock()
 
     override val databaseFactory: DatabaseFactory = DatabaseFactory(applicationContext)
