@@ -70,13 +70,13 @@ Complete tasks in order. A parent task can be checked only when every required c
 **Acceptance:** Time-sensitive unit tests can run without sleeping.
 
 ### T012 — Configure Room database
-- [ ] Add Room dependencies.
-- [ ] Implement `CandidateMessageEntity`.
-- [ ] Implement source/sync state entities needed by MVP.
-- [ ] Add DAO queries for insert/upsert, dedup lookup, unexpired messages, grouped ordering, cleanup.
-- [ ] Add required indexes.
-- [ ] Implement entity/domain mappers.
-- [ ] Add in-memory Room tests.
+- [x] Add Room dependencies.
+- [x] Implement `CandidateMessageEntity`.
+- [x] Implement source/sync state entities needed by MVP.
+- [x] Add DAO queries for insert/upsert, dedup lookup, unexpired messages, grouped ordering, cleanup.
+- [x] Add required indexes.
+- [x] Implement entity/domain mappers.
+- [x] Add in-memory Room tests.
 
 **Acceptance:** DAO tests verify newest-first messages and source grouping foundations.
 

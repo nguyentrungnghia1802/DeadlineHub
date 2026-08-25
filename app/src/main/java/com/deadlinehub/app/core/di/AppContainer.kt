@@ -4,10 +4,12 @@ import android.content.Context
 import com.deadlinehub.app.core.time.AppClock
 import com.deadlinehub.app.core.time.SystemAppClock
 import com.deadlinehub.app.data.db.DatabaseFactory
+import com.deadlinehub.app.data.db.DeadlineHubDatabase
 import com.deadlinehub.app.worker.DeadlineHubWorkerFactory
 
 interface AppContainer {
     val clock: AppClock
+    val database: DeadlineHubDatabase
     val databaseFactory: DatabaseFactory
     val workerFactory: DeadlineHubWorkerFactory
 }
@@ -17,6 +19,12 @@ class DefaultAppContainer private constructor(private val applicationContext: Co
     override val clock: AppClock = SystemAppClock()
 
     override val databaseFactory: DatabaseFactory = DatabaseFactory(applicationContext)
+
+    override val database: DeadlineHubDatabase by lazy {
+        databaseFactory
+            .create(DeadlineHubDatabase::class.java, DeadlineHubDatabase.DATABASE_NAME)
+            .build()
+    }
 
     override val workerFactory: DeadlineHubWorkerFactory = DeadlineHubWorkerFactory()
 
