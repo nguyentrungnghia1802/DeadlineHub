@@ -148,9 +148,10 @@ To execute the blocked manual gates, provide or run the following outside Git:
 ### Gmail API validation (T086)
 
 - An owner-controlled Google Cloud project with the Gmail API enabled and an OAuth client
-  configuration compatible with the Android package `com.deadlinehub.app` and its signing
-  certificate SHA-1. Do not paste client secrets, refresh tokens, or passwords into Git or
-  chat; keep them in the owner/CI secret store.
+  configuration compatible with the tested variant: release uses `com.deadlinehub.app`, while
+  debug uses `com.deadlinehub.app.debug`; provide the matching signing certificate SHA-1.
+  Do not paste client secrets, refresh tokens, or passwords into Git or chat; keep them in the
+  owner/CI secret store.
 - A test Gmail account authorized as an OAuth test user, with confirmation that the requested
   scope is exactly `https://www.googleapis.com/auth/gmail.readonly`.
 - The owner-supplied authorization-gateway implementation/configuration that replaces the
