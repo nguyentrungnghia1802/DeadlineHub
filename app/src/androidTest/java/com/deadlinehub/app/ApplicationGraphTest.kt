@@ -22,6 +22,8 @@ class ApplicationGraphTest {
                 .build()
 
         try {
+            assertNotNull(application.container.clock)
+            assertNotNull(application.container.clock.now())
             assertNotNull(application.container.workerFactory)
             assertTrue(database.openHelper.writableDatabase.isOpen)
         } finally {

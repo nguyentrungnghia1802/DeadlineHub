@@ -62,10 +62,10 @@ Complete tasks in order. A parent task can be checked only when every required c
 **Acceptance:** Core models are Android-UI-independent and match architecture docs.
 
 ### T011 — Implement time abstraction
-- [ ] Introduce injectable `Clock`.
-- [ ] Provide production system clock.
-- [ ] Provide fake/test clock utilities.
-- [ ] Ensure retention logic never calls scattered system-now APIs directly.
+- [x] Introduce injectable `Clock`.
+- [x] Provide production system clock.
+- [x] Provide fake/test clock utilities.
+- [x] Ensure retention logic never calls scattered system-now APIs directly.
 
 **Acceptance:** Time-sensitive unit tests can run without sleeping.
 
