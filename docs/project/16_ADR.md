@@ -84,17 +84,26 @@ This file tracks decisions that materially affect implementation. New decisions 
 
 ---
 
-## ADR-009 — Decisions to finalize during bootstrap
+## ADR-009 — Bootstrap platform and dependency decisions
 
-**Status:** Pending
+**Status:** Accepted for bootstrap; feature-specific choices below remain open
 
-Record final choices for:
+**Decision (2026-08-25):**
 
-- minimum SDK;
-- target/compile SDK;
-- dependency injection approach;
-- Room/database library versions;
-- Kotlin/Compose BOM versions;
-- Gmail Android authorization client approach;
-- initial Gmail first-sync lookback window;
-- exact message preview line limit.
+- `minSdk = 23`, matching the current AndroidX default and Room 2.8 minimum while retaining broad device coverage.
+- `compileSdk = 37` and `targetSdk = 37` so current stable Compose/AndroidX artifacts can compile without pinning an obsolete platform contract.
+- Android Gradle Plugin 9.3.2, Gradle 9.7.1, JDK 17 bytecode/toolchain baseline, and Kotlin 2.4.10 Compose compiler plugin.
+- Compose BOM 2026.08.00, Room 2.8.4 with KSP 2.3.10, and WorkManager 2.11.2.
+- Single Gradle `app` module and application ID `com.deadlinehub.app` (`.debug` suffix for debug builds).
+- Minimal manual dependency injection through an application-owned `AppContainer`; Hilt is not justified for the current graph and would add code generation/annotation overhead.
+- Room is wired through a `DatabaseFactory`, but no production placeholder table is created. T012 owns the first real schema, DAOs, and schema tests.
+- WorkManager uses a custom `WorkerFactory`; concrete workers are added only by their ordered tasks.
+- ktlint 1.8.0 via Gradle plugin 14.2.0 plus strict Android lint is the formatting/static-analysis stack.
+
+**Reason:** These are current stable, mutually compatible versions verified against official release guidance. API 23 is the lowest level supported by the selected Room release. Manual DI keeps the MVP graph explicit and testable without introducing Hilt before it provides value.
+
+**Open decisions owned by later tasks:**
+
+- Gmail Android authorization client approach (T060);
+- initial Gmail first-sync lookback window (T064);
+- exact message preview line limit (T053).

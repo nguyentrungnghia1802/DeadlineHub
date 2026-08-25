@@ -21,6 +21,18 @@ Before merge/release:
 - no secrets committed;
 - docs updated.
 
+Bootstrap provides a deterministic aggregate command:
+
+```text
+./gradlew qualityGate
+```
+
+It runs ktlint checks, local unit tests, Android lint, debug/release assembly, and instrumentation APK assembly. Device tests remain explicit because they require a running emulator/device:
+
+```text
+./gradlew connectedDebugAndroidTest
+```
+
 ## 3. Secrets/configuration
 
 Do not commit:

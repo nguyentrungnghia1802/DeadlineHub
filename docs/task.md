@@ -16,33 +16,33 @@ Complete tasks in order. A parent task can be checked only when every required c
 **Acceptance:** Repository is safe to develop in; docs are readable and consistent; no private/generated files are intentionally tracked.
 
 ### T001 — Bootstrap Android project
-- [ ] Create Android application project using Kotlin.
-- [ ] Configure Jetpack Compose + Material 3.
-- [ ] Select current compile/target/min SDK values based on current official dependency requirements.
-- [ ] Record SDK decisions in ADR-009.
-- [ ] Configure Gradle/JDK versions consistently.
-- [ ] Add debug and release build types.
-- [ ] Set application ID placeholder/final value and document it.
-- [ ] Confirm debug app launches on emulator/device.
-- [ ] Add basic unit-test and instrumentation-test setup.
+- [x] Create Android application project using Kotlin.
+- [x] Configure Jetpack Compose + Material 3.
+- [x] Select current compile/target/min SDK values based on current official dependency requirements.
+- [x] Record SDK decisions in ADR-009.
+- [x] Configure Gradle/JDK versions consistently.
+- [x] Add debug and release build types.
+- [x] Set application ID placeholder/final value and document it.
+- [x] Confirm debug app launches on emulator/device.
+- [x] Add basic unit-test and instrumentation-test setup.
 
 **Acceptance:** Clean checkout can build the debug APK and launch the empty app.
 
 ### T002 — Configure quality tooling
-- [ ] Choose and configure Kotlin formatting/static analysis approach.
-- [ ] Configure Android lint.
-- [ ] Add test commands to README/developer section.
-- [ ] Ensure build/test/lint commands run locally.
-- [ ] Do not suppress meaningful warnings merely to obtain green output.
+- [x] Choose and configure Kotlin formatting/static analysis approach.
+- [x] Configure Android lint.
+- [x] Add test commands to README/developer section.
+- [x] Ensure build/test/lint commands run locally.
+- [x] Do not suppress meaningful warnings merely to obtain green output.
 
 **Acceptance:** Formatting/lint/test commands are deterministic and documented.
 
 ### T003 — Choose dependency injection approach
-- [ ] Evaluate Hilt vs minimal manual DI for MVP.
-- [ ] Select the simplest maintainable option.
-- [ ] Record decision in ADR-009.
-- [ ] Implement application-level dependency wiring.
-- [ ] Add a smoke test where practical.
+- [x] Evaluate Hilt vs minimal manual DI for MVP.
+- [x] Select the simplest maintainable option.
+- [x] Record decision in ADR-009.
+- [x] Implement application-level dependency wiring.
+- [x] Add a smoke test where practical.
 
 **Acceptance:** Repositories/services can be injected without service-locator globals.
 

@@ -77,7 +77,7 @@ Before adding a dependency:
 
 ## 11. Formatting/static analysis
 
-Use project-selected Kotlin formatting/lint configuration consistently. Do not mix competing formatters without an ADR.
+Use ktlint through the pinned `org.jlleitschuh.gradle.ktlint` Gradle plugin and the repository `.editorconfig`. Run `ktlintCheck` in quality gates and `ktlintFormat` for automatic formatting. Android lint runs with dependency checks and warnings treated as errors. Do not add a competing formatter without an ADR.
 
 ## 12. No speculative abstraction
 

@@ -132,3 +132,14 @@ Do not introduce a service locator.
 ## 8. No backend boundary
 
 MVP architecture contains no project-owned server. OAuth flows must use supported public/native application patterns. Do not embed client secrets that are intended to remain confidential.
+
+## 9. Bootstrap realization
+
+The project uses one Gradle `app` module with package boundaries matching the tree in section 2. `DeadlineHubApplication` owns an application-scoped `AppContainer`; dependencies are passed through constructors/properties rather than obtained from global service locators.
+
+The bootstrap intentionally provides infrastructure boundaries without implementing later business tasks:
+
+- `data/db/DatabaseFactory` creates Room database builders; T012 introduces the first production entities, DAOs, and schema version together rather than creating placeholder tables.
+- `data/source/SourceAdapter` is the source-to-normalized-output boundary; T010/T030 replace its generic input/output parameters with concrete domain/source contracts as those ordered tasks are implemented.
+- `worker/DeadlineHubWorkerFactory` is registered through WorkManager custom configuration and starts with no concrete workers; Gmail and cleanup workers remain T065/T070.
+- the Compose shell proves application startup only; Inbox/Settings behavior remains in their feature phases.
