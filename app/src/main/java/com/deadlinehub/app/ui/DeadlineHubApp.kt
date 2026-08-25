@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -271,11 +272,13 @@ private fun EmptyInboxState() {
 }
 
 @Composable
-private fun SourceGroupSection(group: SourceGroup) {
+internal fun SourceGroupSection(group: SourceGroup) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SourceGroupHeader(group)
         group.messages.forEach { candidate ->
-            CandidateMessageCard(candidate)
+            key(candidate.contentHash) {
+                CandidateMessageCard(candidate)
+            }
         }
     }
 }
@@ -353,7 +356,12 @@ internal fun CandidateMessageCard(candidate: CandidateMessage) {
                 }
             )
             if (hasOverflow || expanded) {
-                TextButton(onClick = { expanded = !expanded }) {
+                TextButton(
+                    onClick = { expanded = !expanded },
+                    modifier = Modifier.semantics {
+                        contentDescription = if (expanded) "Collapse message" else "Expand message"
+                    }
+                ) {
                     Text(if (expanded) "Show less" else "View more")
                 }
             }

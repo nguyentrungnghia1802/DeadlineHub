@@ -13,6 +13,12 @@ import org.json.JSONObject
 class HttpGmailApiClient(
     private val baseUri: URI = URI.create("https://gmail.googleapis.com/gmail/v1/users/me/")
 ) : GmailApiClient {
+    init {
+        require(baseUri.scheme.equals("https", ignoreCase = true)) {
+            "Gmail API base URI must use HTTPS"
+        }
+    }
+
     override suspend fun listMessageIds(
         accessToken: String,
         query: String,

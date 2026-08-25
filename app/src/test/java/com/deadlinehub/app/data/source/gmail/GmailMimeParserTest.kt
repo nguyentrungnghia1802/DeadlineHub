@@ -1,12 +1,21 @@
 package com.deadlinehub.app.data.source.gmail
 
+import java.net.URI
 import java.time.Instant
 import java.util.Base64
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GmailMimeParserTest {
+    @Test
+    fun `http Gmail endpoint is rejected`() {
+        assertThrows(IllegalArgumentException::class.java) {
+            HttpGmailApiClient(URI.create("http://example.test/gmail/"))
+        }
+    }
+
     @Test
     fun `plain text headers and timestamp are parsed`() {
         val message =

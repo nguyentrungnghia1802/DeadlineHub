@@ -1,12 +1,16 @@
 package com.deadlinehub.app.ui
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.Density
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.deadlinehub.app.core.model.CandidateMessage
 import com.deadlinehub.app.core.model.SourceGroup
@@ -43,13 +47,59 @@ class CandidateMessageCardTest {
             }
         }
 
+        composeRule.onNodeWithContentDescription("Expand message").assertIsDisplayed()
         composeRule.onNodeWithText("View more").performClick()
+        composeRule.onNodeWithContentDescription("Collapse message").assertIsDisplayed()
         composeRule.onNodeWithText("Show less").assertIsDisplayed()
         composeRule.onAllNodesWithText("Line 12: submit before Friday 13:00", substring = true)
             .assertCountEquals(1)
 
         composeRule.onNodeWithText("Show less").performClick()
         composeRule.onNodeWithText("View more").assertIsDisplayed()
+    }
+
+    @Test
+    fun longMessageControlRemainsAccessibleAtLargeFontScale() {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density = density.density, fontScale = 1.5f)
+            ) {
+                DeadlineHubTheme {
+                    CandidateMessageCard(candidate((1..12).joinToString("\n") { "Line $it" }))
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("Expand message").assertIsDisplayed()
+        composeRule.onNodeWithText("View more").assertIsDisplayed()
+    }
+
+    @Test
+    fun largeCandidateSetRendersWithStableMessageIdentity() {
+        val messages = (1..120).map { index ->
+            candidate(
+                text = "Deadline item #$index: submit before Friday 13:00",
+                contentHash = "large-$index"
+            )
+        }
+        composeRule.setContent {
+            DeadlineHubTheme {
+                androidx.compose.foundation.lazy.LazyColumn {
+                    item {
+                        SourceGroupSection(
+                            SourceGroup(
+                                sourceType = SourceType.SLACK,
+                                lastContentUpdateAt = messages.first().contentTimestamp,
+                                messages = messages
+                            )
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onAllNodesWithText("Deadline item #120", substring = true).assertCountEquals(1)
     }
 
     @Test
@@ -71,14 +121,14 @@ class CandidateMessageCardTest {
         composeRule.onNodeWithText("Updated", substring = true).assertIsDisplayed()
     }
 
-    private fun candidate(text: String): CandidateMessage {
+    private fun candidate(text: String, contentHash: String? = null): CandidateMessage {
         val capturedAt = Instant.parse("2026-08-26T10:00:00Z")
         return CandidateMessage(
             sourceType = SourceType.ZALO,
             sender = "Test sender",
             capturedAt = capturedAt,
             rawText = text,
-            contentHash = "test-${text.hashCode()}",
+            contentHash = contentHash ?: "test-${text.hashCode()}",
             deadlineScore = 80,
             detectorVersion = "test",
             expiresAt = capturedAt.plusSeconds(72 * 60 * 60)
