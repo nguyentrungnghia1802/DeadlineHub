@@ -5,12 +5,15 @@ import com.deadlinehub.app.core.time.AppClock
 import com.deadlinehub.app.core.time.SystemAppClock
 import com.deadlinehub.app.data.db.DatabaseFactory
 import com.deadlinehub.app.data.db.DeadlineHubDatabase
+import com.deadlinehub.app.data.repository.RoomCandidateRepository
+import com.deadlinehub.app.domain.repository.CandidateRepository
 import com.deadlinehub.app.worker.DeadlineHubWorkerFactory
 
 interface AppContainer {
     val clock: AppClock
     val database: DeadlineHubDatabase
     val databaseFactory: DatabaseFactory
+    val candidateRepository: CandidateRepository
     val workerFactory: DeadlineHubWorkerFactory
 }
 
@@ -24,6 +27,13 @@ class DefaultAppContainer private constructor(private val applicationContext: Co
         databaseFactory
             .create(DeadlineHubDatabase::class.java, DeadlineHubDatabase.DATABASE_NAME)
             .build()
+    }
+
+    override val candidateRepository: CandidateRepository by lazy {
+        RoomCandidateRepository(
+            candidateMessageDao = database.candidateMessageDao(),
+            clock = clock
+        )
     }
 
     override val workerFactory: DeadlineHubWorkerFactory = DeadlineHubWorkerFactory()

@@ -81,22 +81,22 @@ Complete tasks in order. A parent task can be checked only when every required c
 **Acceptance:** DAO tests verify newest-first messages and source grouping foundations.
 
 ### T013 — Implement 72-hour retention
-- [ ] Centralize retention duration = 72 hours.
-- [ ] Set `expiresAt = capturedAt + retention` on persistence.
-- [ ] Implement expired-row deletion.
-- [ ] Recompute source freshness correctly after deleting newest rows.
-- [ ] Add exact-boundary tests with fake Clock.
+- [x] Centralize retention duration = 72 hours.
+- [x] Set `expiresAt = capturedAt + retention` on persistence.
+- [x] Implement expired-row deletion.
+- [x] Recompute source freshness correctly after deleting newest rows.
+- [x] Add exact-boundary tests with fake Clock.
 
 **Acceptance:** No candidate older than the retention boundary remains after cleanup; source grouping remains correct.
 
 ### T014 — Implement repository layer
-- [ ] Define repository interface(s) in domain layer.
-- [ ] Implement Room-backed repository.
-- [ ] Expose reactive stream/Flow of source groups.
-- [ ] Sort source groups by `lastContentUpdateAt DESC`.
-- [ ] Sort messages within group newest-first.
-- [ ] Ensure empty source groups are excluded.
-- [ ] Add repository integration tests.
+- [x] Define repository interface(s) in domain layer.
+- [x] Implement Room-backed repository.
+- [x] Expose reactive stream/Flow of source groups.
+- [x] Sort source groups by `lastContentUpdateAt DESC`.
+- [x] Sort messages within group newest-first.
+- [x] Ensure empty source groups are excluded.
+- [x] Add repository integration tests.
 
 **Acceptance:** A newly inserted candidate from an older source moves that source to the top; a no-op sync cannot affect order.
 
