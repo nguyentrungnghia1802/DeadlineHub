@@ -1,0 +1,48 @@
+# Gradle and Android build outputs
+.gradle/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio and IntelliJ local state
+.idea/
+*.iml
+local.properties
+
+# Local SDK/JDK selection
+.gradle/config.properties
+
+# Signing material and local credentials
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+*.p12
+*.pem
+*.key
+
+# OAuth/service configuration is provisioned locally when Gmail work begins
+google-services.json
+app/google-services.json
+client_secret*.json
+
+# Environment and machine-local configuration
+.env
+.env.*
+!.env.example
+local-*.properties
+
+# Operating-system and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# Test/coverage reports
+*.ec
+*.exec
+coverage/
+
