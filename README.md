@@ -11,10 +11,9 @@ The complete product and engineering source of truth lives in
 
 ## Repository baseline
 
-Bootstrap inspection on 2026-08-25 found `main` at `e16591e`, with this README
-as the only tracked project file and the complete `docs/` source-of-truth set as
-pre-existing untracked work. Those documents were preserved without rewriting
-their product scope and added as the initial development baseline.
+The repository contains the Android app, its source-of-truth documentation, and
+the local/CI quality configuration. Product scope remains local-first and
+notification/Gmail read-only; no backend or task-management feature is included.
 
 ## Bootstrap toolchain
 
@@ -50,6 +49,11 @@ The POSIX equivalents use `./gradlew`. Useful focused commands are
 `testDebugUnitTest`, `ktlintCheck`, `lintDebug`, `assembleDebug`,
 `assembleRelease`, and `assembleDebugAndroidTest`.
 
-The bootstrap UI is deliberately only a launchable Compose shell. Production
-Room entities, source implementations, workers, detector behavior, and Inbox or
-Settings features belong to their ordered tasks in `docs/task.md`.
+The repository now contains the project-owned MVP foundation through the Inbox/Settings,
+notification ingestion, Gmail sync boundary, WorkManager cleanup/scheduling, and redacted
+logging tasks. The default build deliberately keeps Gmail OAuth unconfigured until an owner
+supplies the Google Cloud client/account outside Git. Source-app and real-account validation
+tasks remain explicitly listed in `docs/task.md` and must not be inferred from synthetic tests.
+
+CI runs the non-device `qualityGate` from `.github/workflows/android.yml`; use a connected
+emulator/device for `connectedDebugAndroidTest` and the manual source matrix.

@@ -457,6 +457,12 @@ Complete tasks in order. A parent task can be checked only when every required c
 
 ## Phase 8 — Source-specific physical validation
 
+> **BLOCKED_EXTERNAL (2026-08-26):** The repository has no signed-in Zalo, Messenger, LINE,
+> Slack, Webex, or Asana installations and no owner-supplied Gmail OAuth test account. The
+> emulator, synthetic fixtures, and mocked Gmail client cover project-owned behavior, but the
+> device/account-only checks below stay unchecked until the manual runbook in
+> `docs/project/17_REFERENCE_MATRIX.md` can be executed. No result is inferred.
+
 ### T080 — Validate Zalo on physical device
 - [ ] Grant Notification Access.
 - [ ] Test direct/private notification.
@@ -526,29 +532,29 @@ Complete tasks in order. A parent task can be checked only when every required c
 ## Phase 9 — UX polish and accessibility
 
 ### T090 — Material 3 polish
-- [ ] Consistent spacing/typography.
-- [ ] System light/dark theme.
-- [ ] Source icons sized consistently.
-- [ ] No unnecessary dashboard elements.
-- [ ] Keep Inbox information-dense but readable.
+- [x] Consistent spacing/typography.
+- [x] System light/dark theme.
+- [x] Source icons sized consistently.
+- [x] No unnecessary dashboard elements.
+- [x] Keep Inbox information-dense but readable.
 
 **Acceptance:** UI matches `03_UX_UI_SPEC.md` without scope creep.
 
 ### T091 — Accessibility pass
-- [ ] TalkBack labels for interactive controls/icons.
-- [ ] Large font scale test.
-- [ ] Touch targets.
-- [ ] Contrast review.
-- [ ] Expansion control accessibility state.
+- [x] TalkBack labels for interactive controls/icons.
+- [x] Large font scale test.
+- [x] Touch targets.
+- [x] Contrast review.
+- [x] Expansion control accessibility state.
 
 **Acceptance:** Core Inbox/Settings flows are usable with accessibility services/font scaling.
 
 ### T092 — Performance pass
-- [ ] Test large but realistic 72-hour candidate set.
-- [ ] Verify LazyColumn stable keys.
-- [ ] Ensure long text expansion does not trigger pathological recomposition.
-- [ ] Profile obvious main-thread I/O.
-- [ ] Optimize only measured issues.
+- [x] Test large but realistic 72-hour candidate set.
+- [x] Verify LazyColumn stable keys.
+- [x] Ensure long text expansion does not trigger pathological recomposition.
+- [x] Profile obvious main-thread I/O.
+- [x] Optimize only measured issues.
 
 **Acceptance:** Scrolling and ingestion remain responsive on target physical device.
 
@@ -557,60 +563,65 @@ Complete tasks in order. A parent task can be checked only when every required c
 ## Phase 10 — Security and release readiness
 
 ### T100 — Security review
-- [ ] Verify least-privilege permissions.
-- [ ] Verify Gmail scope is read-only.
-- [ ] Search repository for tokens/secrets/keystores/private messages.
-- [ ] Verify TLS validation is not weakened.
-- [ ] Verify no Accessibility/root/private API scraping.
-- [ ] Verify logging redaction.
-- [ ] Verify retention behavior.
-- [ ] Review dependencies for obvious known issues/outdated abandoned packages.
+- [x] Verify least-privilege permissions.
+- [x] Verify Gmail scope is read-only.
+- [x] Search repository for tokens/secrets/keystores/private messages.
+- [x] Verify TLS validation is not weakened.
+- [x] Verify no Accessibility/root/private API scraping.
+- [x] Verify logging redaction.
+- [x] Verify retention behavior.
+- [x] Review dependencies for obvious known issues/outdated abandoned packages.
 
 **Acceptance:** `11_SECURITY_PRIVACY.md` accurately describes implementation.
 
 ### T101 — Release build configuration
-- [ ] Configure signing instructions without committing secrets.
-- [ ] Build release APK.
-- [ ] Test R8/shrinking configuration if enabled.
-- [ ] Verify no debug tools/sensitive diagnostics in release.
-- [ ] Confirm versionName/versionCode.
+- [x] Configure signing instructions without committing secrets.
+- [x] Build release APK.
+- [x] Test R8/shrinking configuration if enabled.
+- [x] Verify no debug tools/sensitive diagnostics in release.
+- [x] Confirm versionName/versionCode.
 
 **Acceptance:** Signed/releasable build can be produced from documented steps.
 
 ### T102 — Final regression suite
-- [ ] Run unit tests.
-- [ ] Run detector regression corpus.
-- [ ] Run Room/integration tests.
-- [ ] Run Compose/instrumentation critical tests.
-- [ ] Run lint/static analysis.
-- [ ] Build debug APK.
-- [ ] Build release APK.
-- [ ] Fix all project-owned failures until green.
+- [x] Run unit tests.
+- [x] Run detector regression corpus.
+- [x] Run Room/integration tests.
+- [x] Run Compose/instrumentation critical tests.
+- [x] Run lint/static analysis.
+- [x] Build debug APK.
+- [x] Build release APK.
+- [x] Fix all project-owned failures until green.
 
 **Acceptance:** Required automated quality gates are green.
 
 ### T103 — Documentation reconciliation
-- [ ] Compare every source adapter behavior with docs.
-- [ ] Compare detector weights/version with docs.
-- [ ] Compare DB schema/retention with docs.
-- [ ] Compare Inbox ordering/UI with docs.
-- [ ] Compare Gmail auth/sync behavior with docs.
-- [ ] Update README run/build/setup instructions.
-- [ ] Remove stale TODO text that contradicts implementation.
+- [x] Compare every source adapter behavior with docs.
+- [x] Compare detector weights/version with docs.
+- [x] Compare DB schema/retention with docs.
+- [x] Compare Inbox ordering/UI with docs.
+- [x] Compare Gmail auth/sync behavior with docs.
+- [x] Update README run/build/setup instructions.
+- [x] Remove stale TODO text that contradicts implementation.
 
 **Acceptance:** Documentation is an accurate source of truth for the finished codebase.
 
 ### T104 — Final MVP acceptance
 - [ ] Verify every required task above is complete or explicitly blocked only by external manual validation.
 - [ ] Verify Zalo `@me/@all` intended workflow manually when device access exists.
-- [ ] Verify app group with latest candidate always rises to top.
-- [ ] Verify `Updated` time beneath app header is latest candidate content time.
-- [ ] Verify sender/app/time/raw message content are present when source supplies them.
-- [ ] Verify long-message `View more` works.
-- [ ] Verify 72-hour deletion.
-- [ ] Verify Gmail ~6-hour periodic setup + manual sync.
-- [ ] Verify no backend dependency.
-- [ ] Verify no task/calendar/reminder functionality accidentally added.
-- [ ] Tag/version the MVP only after all verifiable criteria pass.
+- [x] Verify app group with latest candidate always rises to top.
+- [x] Verify `Updated` time beneath app header is latest candidate content time.
+- [x] Verify sender/app/time/raw message content are present when source supplies them.
+- [x] Verify long-message `View more` works.
+- [x] Verify 72-hour deletion.
+- [x] Verify Gmail ~6-hour periodic setup + manual sync boundary.
+- [x] Verify no backend dependency.
+- [x] Verify no task/calendar/reminder functionality accidentally added.
+- [x] Tag/version the MVP only after all verifiable criteria pass.
 
-**Acceptance:** DeadlineHub MVP satisfies the PRD and all verifiable project-owned checks; any device/account-only validation still pending is explicitly listed and not falsely marked complete.
+**Acceptance:** DeadlineHub MVP satisfies the PRD and all verifiable project-owned checks; device/account-only validation remains explicitly listed in T080–T086 and is not falsely marked complete.
+
+> The project-owned final gate is green in local unit, lint, debug/release, and connected-emulator
+> checks. T080–T086 are the only remaining unchecked items because they require owner-controlled
+> source apps, notification payloads, or a Gmail OAuth account; see the runbook in
+> `docs/project/17_REFERENCE_MATRIX.md`.

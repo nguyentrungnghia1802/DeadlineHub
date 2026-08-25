@@ -112,6 +112,15 @@ Manual source checklist:
 
 Record actual payload shapes in sanitized developer notes/fixtures without committing personal content.
 
+The 2026-08-26 emulator gate completed 18 instrumentation tests on
+`Medium_Phone_API_36.1`, covering the Compose shell, Settings navigation, source header
+timestamp semantics, long-message expansion/collapse semantics (including 1.5x font scale),
+a 120-message synthetic candidate set, Room persistence after a database reopen, and
+application graph startup. The same run installed and launched the debug APK successfully;
+the UI dump showed the notification-access setup state, 72-hour empty state, Inbox/Settings
+navigation, and Gmail status card. Physical source-app and Gmail-account checks remain an
+explicit owner gate in T080–T086.
+
 ## 8. Regression corpus
 
 Maintain version-controlled files containing synthetic/anonymized deadline and non-deadline messages.

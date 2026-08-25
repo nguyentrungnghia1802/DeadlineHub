@@ -49,6 +49,24 @@ Provide `.env.example`/local property guidance only for values truly needed.
 
 Use a dedicated release keystore outside version control. Document local/CI setup without documenting secret values.
 
+The repository intentionally leaves the release variant unsigned unless the owner supplies a
+local signing configuration. A reproducible local flow is:
+
+```powershell
+keytool -genkeypair -v -keystore $env:DEADLINEHUB_KEYSTORE `
+  -alias deadlinehub-release -keyalg RSA -keysize 2048 -validity 10000
+.\gradlew.bat assembleRelease
+& "$env:ANDROID_HOME\build-tools\36.1.0\apksigner.bat" sign `
+  --ks $env:DEADLINEHUB_KEYSTORE `
+  --ks-key-alias deadlinehub-release `
+  app\build\outputs\apk\release\app-release-unsigned.apk
+```
+
+Keep keystore passwords in the shell/CI secret store, never in `signing.properties` committed
+to Git. The checked-in release build has shrinking disabled until the owner-provided OAuth
+implementation is tested with R8; the release code path still uses the same redacted logger
+and contains no debug-only payload logging.
+
 ## 5. R8/ProGuard
 
 Enable release shrinking only after testing Gmail/Room/serialization dependencies. Add keep rules narrowly.
@@ -70,6 +88,10 @@ Use semantic-like application versions:
 - Privacy policy prepared if distributing outside personal sideload use.
 - Android backup settings reviewed.
 - No debug sensitive logging enabled.
+
+CI runs `.github/workflows/android.yml` on `main` pushes and pull requests. It installs the
+checked-in Android platform and executes `qualityGate`; connected-device tests remain a local
+emulator/device gate because hosted CI has no source accounts or physical notification apps.
 
 ## 8. Distribution
 

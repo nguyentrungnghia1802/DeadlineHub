@@ -97,3 +97,23 @@ When an external API/platform integration is modified:
 3. record any new permission/scope/rate-limit assumptions;
 4. add tests/fixtures;
 5. update ADR if architecture materially changes.
+
+## 9. Manual validation runbook and current evidence
+
+The checked-in automated suite uses synthetic/anonymized payloads and the API emulator. A
+real source-app/device validation must be performed by the owner because this environment has
+no signed-in Zalo, Messenger, LINE, Slack, Webex, or Asana accounts and no Gmail OAuth test
+account. For each source:
+
+1. Install the debug APK and grant Notification Access explicitly in Android Settings.
+2. Configure that source to show message previews (including Zalo `@me` and `@all` where
+   applicable), then post one deadline-like and one ordinary message.
+3. Confirm only the accepted message appears, the sender/conversation fields reflect the
+   visible notification payload, and reposting/updating the same notification does not create
+   a duplicate.
+4. Revoke access, return to DeadlineHub, and confirm the non-blocking setup banner refreshes.
+5. For Gmail, configure the owner-supplied OAuth gateway, connect a test account with
+   `gmail.readonly`, sync a known positive/negative message, repeat `Sync now`, and disconnect.
+
+Until those accounts and source apps are supplied, T080–T086 remain intentionally unchecked;
+no physical or account result is inferred from the emulator/unit-test evidence.
