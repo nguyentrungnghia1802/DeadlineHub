@@ -51,13 +51,13 @@ Complete tasks in order. A parent task can be checked only when every required c
 ## Phase 1 — Core domain and persistence
 
 ### T010 — Implement core models
-- [ ] Implement `SourceType`.
-- [ ] Implement `NormalizedMessage`.
-- [ ] Implement `DetectionResult`.
-- [ ] Implement domain `CandidateMessage`.
-- [ ] Implement source status model.
-- [ ] Use `Instant`/stable time representation.
-- [ ] Add unit tests for model invariants/serialization if used.
+- [x] Implement `SourceType`.
+- [x] Implement `NormalizedMessage`.
+- [x] Implement `DetectionResult`.
+- [x] Implement domain `CandidateMessage`.
+- [x] Implement source status model.
+- [x] Use `Instant`/stable time representation.
+- [x] Add unit tests for model invariants/serialization if used.
 
 **Acceptance:** Core models are Android-UI-independent and match architecture docs.
 
