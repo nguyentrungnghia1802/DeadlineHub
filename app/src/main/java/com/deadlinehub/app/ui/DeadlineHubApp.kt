@@ -50,6 +50,7 @@ import com.deadlinehub.app.core.model.CandidateMessage
 import com.deadlinehub.app.core.model.SourceGroup
 import com.deadlinehub.app.core.model.SourceType
 import com.deadlinehub.app.data.source.SourceRegistry
+import com.deadlinehub.app.data.source.gmail.GmailConnectionStatus
 import com.deadlinehub.app.data.source.notification.NotificationAccessHelper
 import com.deadlinehub.app.feature.inbox.InboxUiState
 import com.deadlinehub.app.feature.inbox.InboxViewModel
@@ -57,6 +58,7 @@ import com.deadlinehub.app.feature.inbox.NotificationAccessStateReader
 import com.deadlinehub.app.feature.settings.SettingsUiState
 import com.deadlinehub.app.feature.settings.SettingsViewModel
 import com.deadlinehub.app.ui.theme.DeadlineHubTheme
+import com.deadlinehub.app.worker.GmailWorkScheduler
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -104,7 +106,8 @@ fun DeadlineHubApp() {
                             listenerConnectedReader = {
                                 NotificationAccessHelper.isListenerConnected()
                             },
-                            versionNameReader = { BuildConfig.VERSION_NAME }
+                            versionNameReader = { BuildConfig.VERSION_NAME },
+                            gmailController = container.gmailAccountController
                         ) as T
                 }
             }
@@ -168,6 +171,12 @@ fun DeadlineHubApp() {
                     state = settingsState,
                     onOpenNotificationSettings = {
                         context.startActivity(NotificationAccessHelper.getSettingsIntent(context))
+                    },
+                    onConnectGmail = settingsViewModel::connectGmail,
+                    onDisconnectGmail = settingsViewModel::disconnectGmail,
+                    onSyncGmail = {
+                        container.gmailAccountController.markSyncQueued()
+                        GmailWorkScheduler.enqueueManual(context)
                     },
                     modifier = Modifier.padding(innerPadding)
                 )
@@ -356,6 +365,9 @@ internal fun CandidateMessageCard(candidate: CandidateMessage) {
 private fun SettingsScreen(
     state: SettingsUiState,
     onOpenNotificationSettings: () -> Unit,
+    onConnectGmail: () -> Unit,
+    onDisconnectGmail: () -> Unit,
+    onSyncGmail: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -398,10 +410,43 @@ private fun SettingsScreen(
                         if (state.gmailConnected) {
                             "Connected as ${state.gmailAccount}"
                         } else {
-                            "Not connected"
+                            when (state.gmailStatus) {
+                                GmailConnectionStatus.AUTHENTICATION_REQUIRED ->
+                                    state.gmailError ?: "Authentication required"
+
+                                GmailConnectionStatus.ERROR ->
+                                    state.gmailError ?: "Gmail unavailable"
+
+                                else -> "Not connected"
+                            }
                         }
                     )
                     Text("Read-only Gmail integration is available when configured.")
+                    state.lastGmailSyncText?.let { lastSync ->
+                        Text("Last successful sync: $lastSync")
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    when (state.gmailStatus) {
+                        GmailConnectionStatus.CONNECTED,
+                        GmailConnectionStatus.SYNCING -> {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(onClick = onSyncGmail) {
+                                    Text(
+                                        if (state.gmailStatus ==
+                                            GmailConnectionStatus.SYNCING
+                                        ) {
+                                            "Sync queued"
+                                        } else {
+                                            "Sync now"
+                                        }
+                                    )
+                                }
+                                TextButton(onClick = onDisconnectGmail) { Text("Disconnect") }
+                            }
+                        }
+
+                        else -> Button(onClick = onConnectGmail) { Text("Connect Gmail") }
+                    }
                 }
             }
         }

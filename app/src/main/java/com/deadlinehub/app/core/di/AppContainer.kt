@@ -6,11 +6,19 @@ import com.deadlinehub.app.core.time.SystemAppClock
 import com.deadlinehub.app.data.db.DatabaseFactory
 import com.deadlinehub.app.data.db.DeadlineHubDatabase
 import com.deadlinehub.app.data.repository.RoomCandidateRepository
+import com.deadlinehub.app.data.source.gmail.GmailAccountController
+import com.deadlinehub.app.data.source.gmail.GmailAuthorizationGateway
+import com.deadlinehub.app.data.source.gmail.GmailSyncEngine
+import com.deadlinehub.app.data.source.gmail.HttpGmailApiClient
+import com.deadlinehub.app.data.source.gmail.UnconfiguredGmailAuthorizationGateway
 import com.deadlinehub.app.data.source.notification.NotificationIngestionPipeline
 import com.deadlinehub.app.domain.detector.DeadlineDetector
 import com.deadlinehub.app.domain.detector.RuleBasedDeadlineDetector
 import com.deadlinehub.app.domain.repository.CandidateRepository
+import com.deadlinehub.app.worker.AssistedWorkerFactory
+import com.deadlinehub.app.worker.CleanupWorker
 import com.deadlinehub.app.worker.DeadlineHubWorkerFactory
+import com.deadlinehub.app.worker.GmailSyncWorker
 
 interface AppContainer {
     val clock: AppClock
@@ -19,6 +27,9 @@ interface AppContainer {
     val candidateRepository: CandidateRepository
     val deadlineDetector: DeadlineDetector
     val notificationPipeline: NotificationIngestionPipeline
+    val gmailAuthorizationGateway: GmailAuthorizationGateway
+    val gmailSyncEngine: GmailSyncEngine
+    val gmailAccountController: GmailAccountController
     val workerFactory: DeadlineHubWorkerFactory
 }
 
@@ -53,7 +64,44 @@ class DefaultAppContainer private constructor(private val applicationContext: Co
         )
     }
 
-    override val workerFactory: DeadlineHubWorkerFactory = DeadlineHubWorkerFactory()
+    override val gmailAuthorizationGateway: GmailAuthorizationGateway by lazy {
+        UnconfiguredGmailAuthorizationGateway()
+    }
+
+    override val gmailSyncEngine: GmailSyncEngine by lazy {
+        GmailSyncEngine(
+            authorizationGateway = gmailAuthorizationGateway,
+            apiClient = HttpGmailApiClient(),
+            syncStateDao = database.gmailSyncStateDao(),
+            candidateRepository = candidateRepository,
+            deadlineDetector = deadlineDetector,
+            clock = clock
+        )
+    }
+
+    override val gmailAccountController: GmailAccountController by lazy {
+        GmailAccountController(
+            authorizationGateway = gmailAuthorizationGateway,
+            syncStateDao = database.gmailSyncStateDao(),
+            syncEngine = gmailSyncEngine
+        )
+    }
+
+    override val workerFactory: DeadlineHubWorkerFactory by lazy {
+        DeadlineHubWorkerFactory(
+            factories =
+                mapOf(
+                    GmailSyncWorker::class.java.name to
+                        AssistedWorkerFactory { context, parameters ->
+                            GmailSyncWorker(context, parameters)
+                        },
+                    CleanupWorker::class.java.name to
+                        AssistedWorkerFactory { context, parameters ->
+                            CleanupWorker(context, parameters)
+                        }
+                )
+        )
+    }
 
     companion object {
         fun create(context: Context): DefaultAppContainer =

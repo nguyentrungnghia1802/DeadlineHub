@@ -105,5 +105,23 @@ This file tracks decisions that materially affect implementation. New decisions 
 
 **Open decisions owned by later tasks:**
 
-- Gmail Android authorization client approach (T060);
-- initial Gmail first-sync lookback window (T064).
+- The concrete Google Android authorization client remains an owner-supplied build
+  configuration; the app boundary is `GmailAuthorizationGateway` and the default build is
+  explicitly unconfigured rather than embedding credentials.
+
+---
+
+## ADR-010 — Gmail sync boundary and lookback
+
+**Status:** Accepted
+
+**Decision (2026-08-26):** Gmail authorization is injected through
+`GmailAuthorizationGateway` and requests `gmail.readonly` only. The first sync searches the
+last 72 hours; subsequent queries overlap the last successful boundary by 10 minutes. The
+sync cursor is advanced only after pagination, MIME parsing, detection, and persistence finish
+successfully. The default repository build deliberately returns an explicit authentication
+configuration error until a real OAuth client is provided outside Git.
+
+**Reason:** The lookback matches the retention promise and the overlap prevents clock/order
+edge misses, while the gateway keeps account credentials out of the project and preserves a
+fully testable sync engine.

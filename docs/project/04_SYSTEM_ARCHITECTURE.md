@@ -141,5 +141,7 @@ The bootstrap intentionally provides infrastructure boundaries without implement
 
 - `data/db/DatabaseFactory` creates Room database builders; T012 introduces the first production entities, DAOs, and schema version together rather than creating placeholder tables.
 - `data/source/SourceAdapter` is the source-to-normalized-output boundary; T010/T030 replace its generic input/output parameters with concrete domain/source contracts as those ordered tasks are implemented.
-- `worker/DeadlineHubWorkerFactory` is registered through WorkManager custom configuration and starts with no concrete workers; Gmail and cleanup workers remain T065/T070.
+- `worker/DeadlineHubWorkerFactory` is registered through WorkManager custom configuration and
+  now owns the `GmailSyncWorker` and `CleanupWorker` registrations. Concrete API/auth work
+  remains behind the Gmail gateway boundary.
 - the Compose shell proves application startup only; Inbox/Settings behavior remains in their feature phases.

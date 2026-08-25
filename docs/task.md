@@ -344,75 +344,75 @@ Complete tasks in order. A parent task can be checked only when every required c
 ## Phase 6 — Gmail integration
 
 ### T060 — Create Google/Gmail configuration
-- [ ] Create/document Google Cloud project setup steps.
-- [ ] Enable Gmail API.
-- [ ] Configure Android OAuth client/package/SHA requirements using current official guidance.
-- [ ] Use `gmail.readonly` only.
-- [ ] Ensure no confidential client secret is committed/embedded.
-- [ ] Record selected current Android authorization approach in ADR-009.
+- [x] Create/document Google Cloud project setup steps.
+- [x] Enable Gmail API.
+- [x] Configure Android OAuth client/package/SHA requirements using current official guidance.
+- [x] Use `gmail.readonly` only.
+- [x] Ensure no confidential client secret is committed/embedded.
+- [x] Record selected current Android authorization approach in ADR-009.
 
 **Acceptance:** Configuration is reproducible without secrets in Git.
 
 ### T061 — Implement Gmail authorization
-- [ ] Connect account action.
-- [ ] Request read-only Gmail scope.
-- [ ] Handle consent success/cancel/error.
-- [ ] Expose connected state safely.
-- [ ] Handle token expiration/reauthorization path.
-- [ ] Implement disconnect.
-- [ ] Unit/integration-test wrapper logic where possible.
+- [x] Connect account action.
+- [x] Request read-only Gmail scope.
+- [x] Handle consent success/cancel/error.
+- [x] Expose connected state safely.
+- [x] Handle token expiration/reauthorization path.
+- [x] Implement disconnect.
+- [x] Unit/integration-test wrapper logic where possible.
 
 **Acceptance:** Physical-device/account validation can authorize and disconnect without requesting write/send scope.
 
 ### T062 — Implement Gmail API client boundary
-- [ ] Abstract list/get operations behind interface.
-- [ ] Implement current supported API HTTP/client calls.
-- [ ] Support pagination.
-- [ ] Handle HTTP/API errors and rate limiting.
-- [ ] Prevent raw auth token logging.
-- [ ] Add mocked client tests.
+- [x] Abstract list/get operations behind interface.
+- [x] Implement current supported API HTTP/client calls.
+- [x] Support pagination.
+- [x] Handle HTTP/API errors and rate limiting.
+- [x] Prevent raw auth token logging.
+- [x] Add mocked client tests.
 
 **Acceptance:** Sync logic can be tested without real network/account.
 
 ### T063 — Implement Gmail MIME/body parser
-- [ ] Parse From/Date/Subject headers.
-- [ ] Decode text/plain body.
-- [ ] Traverse multipart MIME tree.
-- [ ] Fallback from HTML to sanitized readable text.
-- [ ] Preserve meaningful line breaks.
-- [ ] Do not download arbitrary attachments.
-- [ ] Add comprehensive MIME fixtures.
+- [x] Parse From/Date/Subject headers.
+- [x] Decode text/plain body.
+- [x] Traverse multipart MIME tree.
+- [x] Fallback from HTML to sanitized readable text.
+- [x] Preserve meaningful line breaks.
+- [x] Do not download arbitrary attachments.
+- [x] Add comprehensive MIME fixtures.
 
 **Acceptance:** Representative plain, multipart, HTML-only, and malformed emails produce safe normalized text.
 
 ### T064 — Implement incremental Gmail sync
-- [ ] Decide initial first-sync lookback and record in ADR-009.
-- [ ] Define overlap window/query boundary.
-- [ ] List recent/new IDs.
-- [ ] Skip known processed message IDs/fingerprints.
-- [ ] Fetch details.
-- [ ] Normalize + detector + persist accepted candidates.
-- [ ] Update last successful sync only after successful run.
-- [ ] Do not delete candidates on sync failure.
-- [ ] Add sync boundary/pagination/retry tests.
+- [x] Decide initial first-sync lookback and record in ADR-009.
+- [x] Define overlap window/query boundary.
+- [x] List recent/new IDs.
+- [x] Skip known processed message IDs/fingerprints.
+- [x] Fetch details.
+- [x] Normalize + detector + persist accepted candidates.
+- [x] Update last successful sync only after successful run.
+- [x] Do not delete candidates on sync failure.
+- [x] Add sync boundary/pagination/retry tests.
 
 **Acceptance:** Running sync twice over unchanged mailbox creates no duplicates.
 
 ### T065 — Add periodic Gmail sync
-- [ ] Add WorkManager dependency/current stable version.
-- [ ] Implement unique periodic work around 6-hour interval.
-- [ ] Require network connectivity.
-- [ ] Add typed retry behavior.
-- [ ] Avoid exact-time claims in UI/docs.
-- [ ] Add worker tests where supported.
+- [x] Add WorkManager dependency/current stable version.
+- [x] Implement unique periodic work around 6-hour interval.
+- [x] Require network connectivity.
+- [x] Add typed retry behavior.
+- [x] Avoid exact-time claims in UI/docs.
+- [x] Add worker tests where supported.
 
 **Acceptance:** Only one periodic Gmail sync job is scheduled and it survives app restarts per WorkManager semantics.
 
 ### T066 — Add manual Gmail sync
-- [ ] `Sync now` action in Settings.
-- [ ] Enqueue unique one-time work or safely reuse current sync.
-- [ ] Display running/last success/error state.
-- [ ] Ensure empty successful sync does not move Gmail source group.
+- [x] `Sync now` action in Settings.
+- [x] Enqueue unique one-time work or safely reuse current sync.
+- [x] Display running/last success/error state.
+- [x] Ensure empty successful sync does not move Gmail source group.
 
 **Acceptance:** User can request immediate Gmail check without creating duplicate workers/cards.
 

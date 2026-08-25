@@ -39,6 +39,12 @@ Gmail sync should require network connectivity.
 
 Do not require charging unless real-world battery measurements justify it.
 
+The implementation registers unique `gmail-periodic-sync` work at approximately six-hour
+intervals with a connected-network constraint and unique `gmail-manual-sync` work for the
+Settings action. WorkManager's normal deferrable semantics apply; the UI makes no exact-time
+claim. A separate unique `retention-cleanup` periodic worker runs daily, and app resume also
+enqueues a deduplicated opportunistic cleanup.
+
 ## 5. Worker responsibilities
 
 ### GmailSyncWorker

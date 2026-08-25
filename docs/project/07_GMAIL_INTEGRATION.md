@@ -16,6 +16,23 @@ Use the current supported Google Android authorization approach selected during 
 
 Do not embed a confidential server client secret in the APK.
 
+### Owner setup (outside Git)
+
+1. Create or select a Google Cloud project in the Cloud Console.
+2. Enable **Gmail API** for that project.
+3. Configure the OAuth consent screen for the intended test users and declare the
+   restricted `gmail.readonly` scope.
+4. Create an Android OAuth client using application ID `com.deadlinehub.app` and the SHA-1
+   fingerprints for each signing certificate (debug and release). Keep the generated client
+   metadata in local/CI secret configuration only.
+5. Supply an implementation of `GmailAuthorizationGateway` using the current Google Android
+   authorization client. The gateway must return an access token only in memory, handle
+   consent cancellation and expiration as typed results, and request no write/send scope.
+
+The checked-in app intentionally uses `UnconfiguredGmailAuthorizationGateway`; this keeps a
+clean build runnable without an account and prevents credentials from being fabricated or
+committed. T086 is the manual gate for the real account flow.
+
 ## 3. Sync model
 
 Maintain local sync state:
@@ -88,3 +105,18 @@ A failed sync must not delete existing candidates or advance the sync boundary i
 ## 9. Disconnect
 
 Disconnect must clear local auth/account association and Gmail-specific sync metadata. Existing candidate messages may remain until their normal 72-hour expiry unless explicitly defined otherwise in a future product decision.
+
+## 10. Implemented adapter boundary
+
+The app keeps authorization behind `GmailAuthorizationGateway`; its contract exposes only
+`gmail.readonly`, and the default build uses an explicit `UnconfiguredGmailAuthorizationGateway`
+until the owner supplies an OAuth client configuration. No client secret or token is stored in
+the repository. `HttpGmailApiClient` calls only the Gmail REST `messages.list` and
+`messages.get?format=full` endpoints over HTTPS, maps HTTP/auth/rate-limit/network/parse
+failures to typed `SourceError` values, and never logs the bearer token.
+
+`GmailMimeParser` traverses the MIME tree, prefers `text/plain`, sanitizes HTML only as a
+fallback, decodes base64url/quoted-printable bodies, and ignores attachment payloads. The
+first sync looks back 72 hours (matching retention) and later syncs overlap the previous
+successful boundary by 10 minutes. The sync state advances only after every page has been
+processed successfully.

@@ -63,6 +63,10 @@ Review Android backup behavior so private database/token material is not uninten
 - Do not bypass TLS validation.
 - Do not install permissive trust managers.
 
+The Gmail HTTP adapter uses `https://gmail.googleapis.com` with the platform URL connection,
+sets only the bearer authorization header, and maps auth/network/rate-limit failures without
+including tokens or response bodies in logs.
+
 ## 8. Dependency security
 
 - pin/track dependency versions;
