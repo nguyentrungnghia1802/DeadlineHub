@@ -117,3 +117,54 @@ account. For each source:
 
 Until those accounts and source apps are supplied, T080–T086 remain intentionally unchecked;
 no physical or account result is inferred from the emulator/unit-test evidence.
+
+## 10. Owner validation intake
+
+To execute the blocked manual gates, provide or run the following outside Git:
+
+### Device and APK
+
+- One physical Android device model, Android version/API level, language, and timezone.
+- A way to install the debug APK and grant/revoke Notification Access (USB debugging or an
+  equivalent owner-controlled install path).
+- The installed DeadlineHub version/commit SHA and the device date/time when each check runs.
+
+### Notification sources (T080–T085)
+
+- Signed-in Zalo, Messenger, LINE, Slack, Webex, and Asana test accounts as applicable, with
+  the exact app version and package ID shown on the device.
+- For Zalo: a private/direct message, a group message that targets `@me`, and a group message
+  that targets `@all`; also one ordinary non-deadline message and one repost/update of an
+  existing notification.
+- For each other source: one representative deadline-like notification, one ordinary
+  notification, and an update/repost case when the source supports it.
+- Notification preview/content settings enabled for the test, plus the expected sender,
+  conversation/channel, timestamp, and visible body fields. If a field is hidden by the
+  source or Android, report it as unavailable rather than filling it in.
+- A sanitized result per case: pass/fail, source/app version, observed field shape, whether a
+  duplicate card appeared, and a screenshot or redacted log only if it contains no personal
+  message, account identifier, or token.
+
+### Gmail API validation (T086)
+
+- An owner-controlled Google Cloud project with the Gmail API enabled and an OAuth client
+  configuration compatible with the Android package `com.deadlinehub.app` and its signing
+  certificate SHA-1. Do not paste client secrets, refresh tokens, or passwords into Git or
+  chat; keep them in the owner/CI secret store.
+- A test Gmail account authorized as an OAuth test user, with confirmation that the requested
+  scope is exactly `https://www.googleapis.com/auth/gmail.readonly`.
+- The owner-supplied authorization-gateway implementation/configuration that replaces the
+  checked-in `UnconfiguredGmailAuthorizationGateway`; the current default build intentionally
+  refuses to authenticate until this boundary is configured.
+- One known deadline-like email and one known ordinary email within the 72-hour lookback,
+  plus permission to repeat `Sync now`, disconnect, and reauthorize the account.
+- A sanitized result for first sync, repeated-sync deduplication, sender/time/body display,
+  disconnect, and reauthorization. Record only message shape/expected outcome, never the
+  real email body, address, access token, or refresh token.
+
+### Handoff format
+
+For each T080–T086 item, return a short table with `case`, `device/app`, `timestamp`,
+`expected`, `observed`, `pass/fail`, and `sanitized evidence reference`. Once all cases are
+owner-verified, update the corresponding checklist items and T104; until then they must stay
+unchecked.

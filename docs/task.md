@@ -461,7 +461,8 @@ Complete tasks in order. A parent task can be checked only when every required c
 > Slack, Webex, or Asana installations and no owner-supplied Gmail OAuth test account. The
 > emulator, synthetic fixtures, and mocked Gmail client cover project-owned behavior, but the
 > device/account-only checks below stay unchecked until the manual runbook in
-> `docs/project/17_REFERENCE_MATRIX.md` can be executed. No result is inferred.
+> `docs/project/17_REFERENCE_MATRIX.md` can be executed. No result is inferred. The exact
+> owner-provided inputs are listed in that document's **Owner validation intake** section.
 
 ### T080 — Validate Zalo on physical device
 - [ ] Grant Notification Access.
@@ -580,6 +581,7 @@ Complete tasks in order. A parent task can be checked only when every required c
 - [x] Test R8/shrinking configuration if enabled.
 - [x] Verify no debug tools/sensitive diagnostics in release.
 - [x] Confirm versionName/versionCode.
+- [x] Add a neutral adaptive launcher icon with a legacy fallback.
 
 **Acceptance:** Signed/releasable build can be produced from documented steps.
 

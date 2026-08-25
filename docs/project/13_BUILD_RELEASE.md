@@ -88,6 +88,8 @@ Use semantic-like application versions:
 - Privacy policy prepared if distributing outside personal sideload use.
 - Android backup settings reviewed.
 - No debug sensitive logging enabled.
+- Neutral project-owned adaptive launcher icon is declared through `@mipmap/ic_launcher`
+  with a pre-API-26 vector fallback; no source-app trademarks are bundled.
 
 CI runs `.github/workflows/android.yml` on `main` pushes and pull requests. It installs the
 checked-in Android platform and executes `qualityGate`; connected-device tests remain a local
