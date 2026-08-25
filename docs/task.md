@@ -105,84 +105,84 @@ Complete tasks in order. A parent task can be checked only when every required c
 ## Phase 2 — Deadline detector
 
 ### T020 — Create detector configuration
-- [ ] Centralize threshold and signal weights.
-- [ ] Add stable detector version.
-- [ ] Define stable signal IDs.
-- [ ] Define strong acceptance-rule IDs.
-- [ ] Add configuration tests.
+- [x] Centralize threshold and signal weights.
+- [x] Add stable detector version.
+- [x] Define stable signal IDs.
+- [x] Define strong acceptance-rule IDs.
+- [x] Add configuration tests.
 
 **Acceptance:** No detector magic weights are scattered across parser code.
 
 ### T021 — Implement text normalization
-- [ ] Unicode normalization.
-- [ ] Whitespace normalization.
-- [ ] Case normalization where safe.
-- [ ] Preserve digits/date punctuation/mentions/Japanese text.
-- [ ] Keep original raw text untouched.
-- [ ] Add Vietnamese/English/Japanese normalization fixtures.
+- [x] Unicode normalization.
+- [x] Whitespace normalization.
+- [x] Case normalization where safe.
+- [x] Preserve digits/date punctuation/mentions/Japanese text.
+- [x] Keep original raw text untouched.
+- [x] Add Vietnamese/English/Japanese normalization fixtures.
 
 **Acceptance:** Normalization is deterministic and does not remove deadline-relevant information.
 
 ### T022 — Implement temporal signal detection
-- [ ] Explicit numeric dates.
-- [ ] Common English month dates.
-- [ ] Japanese month/day patterns.
-- [ ] Explicit times: `13:00`, `13h`, `13h30`, AM/PM, `13時`.
-- [ ] Vietnamese relative date/week/day phrases.
-- [ ] English relative date/week/day phrases.
-- [ ] Japanese relative date/week/day phrases.
-- [ ] Add false-positive tests for numeric IDs/OTP-like strings.
+- [x] Explicit numeric dates.
+- [x] Common English month dates.
+- [x] Japanese month/day patterns.
+- [x] Explicit times: `13:00`, `13h`, `13h30`, AM/PM, `13時`.
+- [x] Vietnamese relative date/week/day phrases.
+- [x] English relative date/week/day phrases.
+- [x] Japanese relative date/week/day phrases.
+- [x] Add false-positive tests for numeric IDs/OTP-like strings.
 
 **Acceptance:** Fixture suite recognizes supported temporal forms with stable signal IDs.
 
 ### T023 — Implement deadline/constraint signal detection
-- [ ] Vietnamese deadline/constraint dictionary/patterns.
-- [ ] English dictionary/patterns.
-- [ ] Japanese `締切`, `期限`, `まで`, `までに`, etc.
-- [ ] Strong rule detection for highly explicit deadline constructions.
-- [ ] Add tests for words used in non-deadline contexts.
+- [x] Vietnamese deadline/constraint dictionary/patterns.
+- [x] English dictionary/patterns.
+- [x] Japanese `締切`, `期限`, `まで`, `までに`, etc.
+- [x] Strong rule detection for highly explicit deadline constructions.
+- [x] Add tests for words used in non-deadline contexts.
 
 **Acceptance:** Explicit deadline phrases are accepted reliably without requiring a canonical date parser.
 
 ### T024 — Implement action/request/assignment signals
-- [ ] Vietnamese action verbs.
-- [ ] English action verbs.
-- [ ] Japanese action verbs.
-- [ ] Request/imperative cues.
-- [ ] `@me`/`@all`/mention cue extraction where present.
-- [ ] Add mixed-language tests.
+- [x] Vietnamese action verbs.
+- [x] English action verbs.
+- [x] Japanese action verbs.
+- [x] Request/imperative cues.
+- [x] `@me`/`@all`/mention cue extraction where present.
+- [x] Add mixed-language tests.
 
 **Acceptance:** `@Huy mai trước 13h gửi slide nhé` and equivalent EN/JA fixtures score above threshold.
 
 ### T025 — Implement scoring and classifier
-- [ ] Combine signals deterministically.
-- [ ] Implement strong acceptance path.
-- [ ] Implement conservative noise penalties if needed.
-- [ ] Apply configured threshold.
-- [ ] Return score, matched signal IDs, rule ID, detector version.
-- [ ] Add threshold boundary tests.
+- [x] Combine signals deterministically.
+- [x] Implement strong acceptance path.
+- [x] Implement conservative noise penalties if needed.
+- [x] Apply configured threshold.
+- [x] Return score, matched signal IDs, rule ID, detector version.
+- [x] Add threshold boundary tests.
 
 **Acceptance:** Detector produces stable decisions for the regression corpus.
 
 ### T026 — Build regression corpus
-- [ ] Add at least 25 positive Vietnamese fixtures.
-- [ ] Add at least 20 negative Vietnamese fixtures.
-- [ ] Add at least 15 positive English fixtures.
-- [ ] Add at least 10 negative English fixtures.
-- [ ] Add at least 15 positive Japanese fixtures.
-- [ ] Add at least 10 negative Japanese fixtures.
-- [ ] Add at least 10 mixed-language/long-message fixtures.
-- [ ] Include date-only announcements, OTP-like numbers, meetings, quoted history, truncated text.
-- [ ] Make fixtures synthetic/anonymized.
+- [x] Add at least 25 positive Vietnamese fixtures.
+- [x] Add at least 20 negative Vietnamese fixtures.
+- [x] Add at least 15 positive English fixtures.
+- [x] Add at least 10 negative English fixtures.
+- [x] Add at least 15 positive Japanese fixtures.
+- [x] Add at least 10 negative Japanese fixtures.
+- [x] Add at least 10 mixed-language/long-message fixtures.
+- [x] Include date-only announcements, OTP-like numbers, meetings, quoted history, truncated text.
+- [x] Make fixtures synthetic/anonymized.
 
 **Acceptance:** Detector corpus is version-controlled and all expected decisions pass.
 
 ### T027 — Tune detector baseline
-- [ ] Measure fixture false negatives and false positives.
-- [ ] Prioritize reducing false negatives.
-- [ ] Tune centralized weights/threshold only with corpus evidence.
-- [ ] Document final baseline weights/threshold in detector doc.
-- [ ] Bump detector version if behavior changed from initial implementation.
+- [x] Measure fixture false negatives and false positives.
+- [x] Prioritize reducing false negatives.
+- [x] Tune centralized weights/threshold only with corpus evidence.
+- [x] Document final baseline weights/threshold in detector doc.
+- [x] Bump detector version if behavior changed from initial implementation.
 
 **Acceptance:** No known positive regression fixture fails; negative noise is within agreed fixture expectations.
 
