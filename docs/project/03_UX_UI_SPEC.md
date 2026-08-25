@@ -78,7 +78,7 @@ Do not put `lastSyncAt` in the main header. This header communicates **latest us
 
 Default collapsed state:
 
-- use a line limit chosen during implementation (recommended 4 lines);
+- use a four-line collapsed limit;
 - apply ellipsis;
 - show `View more` only when the text actually overflows;
 - after expansion show complete stored content and `Show less`.

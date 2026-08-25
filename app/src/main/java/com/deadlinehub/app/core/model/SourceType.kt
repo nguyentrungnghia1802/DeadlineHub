@@ -28,5 +28,8 @@ enum class SourceType(val displayName: String) {
 
         val ALL_SUPPORTED: Set<SourceType> =
             setOf(ZALO, MESSENGER, LINE, SLACK, WEBEX, ASANA, GMAIL)
+
+        val SUPPORTED_IN_DISPLAY_ORDER: List<SourceType> =
+            listOf(ZALO, MESSENGER, LINE, SLACK, WEBEX, ASANA, GMAIL)
     }
 }

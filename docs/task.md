@@ -261,21 +261,21 @@ Complete tasks in order. A parent task can be checked only when every required c
 ## Phase 4 — Permission onboarding and settings foundation
 
 ### T040 — Implement Notification Access status
-- [ ] Detect whether listener access is granted.
-- [ ] Add user-triggered navigation to Android notification access settings.
-- [ ] Refresh status on resume.
-- [ ] Explain privacy/coverage accurately.
-- [ ] Do not nag with automatic repeated settings launches.
+- [x] Detect whether listener access is granted.
+- [x] Add user-triggered navigation to Android notification access settings.
+- [x] Refresh status on resume.
+- [x] Explain privacy/coverage accurately.
+- [x] Do not nag with automatic repeated settings launches.
 
 **Acceptance:** User can grant/revoke access and app reflects current state safely.
 
 ### T041 — Implement Settings screen shell
-- [ ] Notification access status card.
-- [ ] Supported source list.
-- [ ] Local retention explanation (`72 hours`).
-- [ ] Gmail connection placeholder/state area.
-- [ ] Build/version info.
-- [ ] No task/calendar/reminder settings.
+- [x] Notification access status card.
+- [x] Supported source list.
+- [x] Local retention explanation (`72 hours`).
+- [x] Gmail connection placeholder/state area.
+- [x] Build/version info.
+- [x] No task/calendar/reminder settings.
 
 **Acceptance:** Settings contains only product-relevant controls/status.
 
@@ -284,58 +284,58 @@ Complete tasks in order. A parent task can be checked only when every required c
 ## Phase 5 — Inbox UI
 
 ### T050 — Implement Inbox ViewModel/state
-- [ ] Subscribe to repository source-group Flow.
-- [ ] Model loading/empty/content/permission-banner states.
-- [ ] Keep source ordering from repository/domain contract.
-- [ ] Keep message expansion UI state independent from persistence.
-- [ ] Add ViewModel tests.
+- [x] Subscribe to repository source-group Flow.
+- [x] Model loading/empty/content/permission-banner states.
+- [x] Keep source ordering from repository/domain contract.
+- [x] Keep message expansion UI state independent from persistence.
+- [x] Add ViewModel tests.
 
 **Acceptance:** State updates immediately when repository emits a newly reordered group list.
 
 ### T051 — Implement source group header
-- [ ] Source icon.
-- [ ] Source name.
-- [ ] Small `Updated <localized date/time>` line directly below source identity.
-- [ ] Accessible content descriptions.
-- [ ] Use latest candidate timestamp, not last sync timestamp.
-- [ ] Add Compose UI test.
+- [x] Source icon.
+- [x] Source name.
+- [x] Small `Updated <localized date/time>` line directly below source identity.
+- [x] Accessible content descriptions.
+- [x] Use latest candidate timestamp, not last sync timestamp.
+- [x] Add Compose UI test.
 
 **Acceptance:** Header exactly reflects product ordering/update semantics.
 
 ### T052 — Implement candidate message card
-- [ ] Sender display with fallback when missing.
-- [ ] Conversation/group display when useful.
-- [ ] Message/capture timestamp.
-- [ ] Raw available message content.
-- [ ] Stable list item key.
-- [ ] Long content layout that does not break source list performance.
+- [x] Sender display with fallback when missing.
+- [x] Conversation/group display when useful.
+- [x] Message/capture timestamp.
+- [x] Raw available message content.
+- [x] Stable list item key.
+- [x] Long content layout that does not break source list performance.
 
 **Acceptance:** Card renders complete stored data fields without inventing missing source info.
 
 ### T053 — Implement `View more` / `Show less`
-- [ ] Choose exact collapsed line count and record in ADR-009.
-- [ ] Detect overflow.
-- [ ] Show `View more` only when overflow exists.
-- [ ] Expand to complete stored text.
-- [ ] Show `Show less` after expansion.
-- [ ] Add UI tests for short/long messages.
+- [x] Choose exact collapsed line count and record in ADR-009.
+- [x] Detect overflow.
+- [x] Show `View more` only when overflow exists.
+- [x] Expand to complete stored text.
+- [x] Show `Show less` after expansion.
+- [x] Add UI tests for short/long messages.
 
 **Acceptance:** Long text can be fully viewed and collapsed without mutation or duplicate cards.
 
 ### T054 — Implement dynamic app ordering UI validation
-- [ ] Seed candidates for multiple sources.
-- [ ] Verify newest-source group first.
-- [ ] Insert new accepted candidate into older group and verify it moves to top.
-- [ ] Verify rejected message does not change order.
-- [ ] Verify expiry of newest source message recomputes order.
+- [x] Seed candidates for multiple sources.
+- [x] Verify newest-source group first.
+- [x] Insert new accepted candidate into older group and verify it moves to top.
+- [x] Verify rejected message does not change order.
+- [x] Verify expiry of newest source message recomputes order.
 
 **Acceptance:** Behavior exactly matches FR-002.
 
 ### T055 — Implement empty and setup states
-- [ ] Empty message state.
-- [ ] Notification access missing banner/card.
-- [ ] Gmail disconnected does not block notification usage.
-- [ ] Ensure large font and dark theme remain readable.
+- [x] Empty message state.
+- [x] Notification access missing banner/card.
+- [x] Gmail disconnected does not block notification usage.
+- [x] Ensure large font and dark theme remain readable.
 
 **Acceptance:** App remains understandable with zero data and partial setup.
 

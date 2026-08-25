@@ -80,3 +80,12 @@ Debug logs should use message IDs/hashes and signal identifiers unless a develop
 ## 10. Platform limitations
 
 Notification listeners can be limited by Android/device policy, low-RAM legacy devices, managed/work profiles, source app settings, and hidden notification previews. These are expected limitations and should be handled gracefully rather than bypassed with Accessibility scraping.
+
+## 11. Implemented MVP boundary
+
+`DeadlineHubNotificationListenerService` performs only package filtering and lightweight
+payload extraction on the callback path. The normalized pipeline runs in a supervised
+background scope, catches source failures, and never cancels or edits the originating
+notification. `NotificationAccessHelper` is the single permission/status boundary used by
+Inbox and Settings; both screens refresh it when the activity resumes. Release logging is
+redacted and does not include notification body, sender, or extras.

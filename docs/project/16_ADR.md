@@ -86,7 +86,7 @@ This file tracks decisions that materially affect implementation. New decisions 
 
 ## ADR-009 — Bootstrap platform and dependency decisions
 
-**Status:** Accepted for bootstrap; feature-specific choices below remain open
+**Status:** Accepted
 
 **Decision (2026-08-25):**
 
@@ -99,11 +99,11 @@ This file tracks decisions that materially affect implementation. New decisions 
 - Room is wired through a `DatabaseFactory`, but no production placeholder table is created. T012 owns the first real schema, DAOs, and schema tests.
 - WorkManager uses a custom `WorkerFactory`; concrete workers are added only by their ordered tasks.
 - ktlint 1.8.0 via Gradle plugin 14.2.0 plus strict Android lint is the formatting/static-analysis stack.
+- Candidate previews collapse to four lines; expansion is presentation-only and never mutates stored text.
 
 **Reason:** These are current stable, mutually compatible versions verified against official release guidance. API 23 is the lowest level supported by the selected Room release. Manual DI keeps the MVP graph explicit and testable without introducing Hilt before it provides value.
 
 **Open decisions owned by later tasks:**
 
 - Gmail Android authorization client approach (T060);
-- initial Gmail first-sync lookback window (T064);
-- exact message preview line limit (T053).
+- initial Gmail first-sync lookback window (T064).
