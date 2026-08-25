@@ -191,68 +191,68 @@ Complete tasks in order. A parent task can be checked only when every required c
 ## Phase 3 — Notification ingestion core
 
 ### T030 — Implement source registry
-- [ ] Centralize supported notification sources.
-- [ ] Add package matcher supporting multiple IDs per source.
-- [ ] Keep display metadata separate from domain matching.
-- [ ] Add unit tests for known package mappings.
-- [ ] Add a safe UNKNOWN fallback.
+- [x] Centralize supported notification sources.
+- [x] Add package matcher supporting multiple IDs per source.
+- [x] Keep display metadata separate from domain matching.
+- [x] Add unit tests for known package mappings.
+- [x] Add a safe UNKNOWN fallback.
 
 **Acceptance:** UI/domain code does not contain scattered package-name checks.
 
 ### T031 — Add NotificationListenerService
-- [ ] Declare service correctly in manifest.
-- [ ] Implement listener connection state.
-- [ ] Filter unsupported packages immediately.
-- [ ] Ensure callback never performs heavy blocking work on main thread.
-- [ ] Add robust exception boundaries.
-- [ ] Do not cancel or modify source notifications.
+- [x] Declare service correctly in manifest.
+- [x] Implement listener connection state.
+- [x] Filter unsupported packages immediately.
+- [x] Ensure callback never performs heavy blocking work on main thread.
+- [x] Add robust exception boundaries.
+- [x] Do not cancel or modify source notifications.
 
 **Acceptance:** Supported test notification events enter the ingestion pipeline without crashing the service.
 
 ### T032 — Implement generic notification extraction
-- [ ] Parse title/text.
-- [ ] Parse big text.
-- [ ] Parse text lines.
-- [ ] Parse MessagingStyle messages/persons.
-- [ ] Parse conversation title where available.
-- [ ] Preserve full available textual payload.
-- [ ] Handle missing/null extras.
-- [ ] Ignore count-only summary notifications.
-- [ ] Add synthetic fixture tests.
+- [x] Parse title/text.
+- [x] Parse big text.
+- [x] Parse text lines.
+- [x] Parse MessagingStyle messages/persons.
+- [x] Parse conversation title where available.
+- [x] Preserve full available textual payload.
+- [x] Handle missing/null extras.
+- [x] Ignore count-only summary notifications.
+- [x] Add synthetic fixture tests.
 
 **Acceptance:** Standard, BigText, MessagingStyle, and summary fixtures behave as documented.
 
 ### T033 — Implement source-specific notification profiles
-- [ ] Zalo profile.
-- [ ] Messenger profile.
-- [ ] LINE profile.
-- [ ] Slack profile.
-- [ ] Webex profile.
-- [ ] Asana profile.
-- [ ] Only add source overrides where generic extraction is insufficient.
-- [ ] Document observed sanitized payload assumptions.
+- [x] Zalo profile.
+- [x] Messenger profile.
+- [x] LINE profile.
+- [x] Slack profile.
+- [x] Webex profile.
+- [x] Asana profile.
+- [x] Only add source overrides where generic extraction is insufficient.
+- [x] Document observed sanitized payload assumptions.
 
 **Acceptance:** Each supported source maps notification fields into a reasonable `NormalizedMessage` using fixtures or validated device samples.
 
 ### T034 — Implement notification deduplication
-- [ ] Define stable fingerprint strategy.
-- [ ] Use notification key/external metadata when available.
-- [ ] Hash source + context + normalized body for fallback.
-- [ ] Prevent updated same notification from creating repeated identical cards.
-- [ ] Permit genuinely new messages in updated MessagingStyle notifications.
-- [ ] Keep identical cross-source messages separate.
-- [ ] Add regression tests.
+- [x] Define stable fingerprint strategy.
+- [x] Use notification key/external metadata when available.
+- [x] Hash source + context + normalized body for fallback.
+- [x] Prevent updated same notification from creating repeated identical cards.
+- [x] Permit genuinely new messages in updated MessagingStyle notifications.
+- [x] Keep identical cross-source messages separate.
+- [x] Add regression tests.
 
 **Acceptance:** Reposting/updating identical source notification does not create duplicate visible candidates.
 
 ### T035 — Connect notification pipeline to detector/repository
-- [ ] Normalize extracted messages.
-- [ ] Dedup pre-check.
-- [ ] Run detector.
-- [ ] Persist only accepted candidates.
-- [ ] Store matched signal metadata without raw debug structures.
-- [ ] Ensure rejected messages do not update source freshness.
-- [ ] Add integration tests.
+- [x] Normalize extracted messages.
+- [x] Dedup pre-check.
+- [x] Run detector.
+- [x] Persist only accepted candidates.
+- [x] Store matched signal metadata without raw debug structures.
+- [x] Ensure rejected messages do not update source freshness.
+- [x] Add integration tests.
 
 **Acceptance:** Deadline-like supported notification appears in Room; negative fixture does not.
 

@@ -6,6 +6,7 @@ import com.deadlinehub.app.core.time.SystemAppClock
 import com.deadlinehub.app.data.db.DatabaseFactory
 import com.deadlinehub.app.data.db.DeadlineHubDatabase
 import com.deadlinehub.app.data.repository.RoomCandidateRepository
+import com.deadlinehub.app.data.source.notification.NotificationIngestionPipeline
 import com.deadlinehub.app.domain.detector.DeadlineDetector
 import com.deadlinehub.app.domain.detector.RuleBasedDeadlineDetector
 import com.deadlinehub.app.domain.repository.CandidateRepository
@@ -17,6 +18,7 @@ interface AppContainer {
     val databaseFactory: DatabaseFactory
     val candidateRepository: CandidateRepository
     val deadlineDetector: DeadlineDetector
+    val notificationPipeline: NotificationIngestionPipeline
     val workerFactory: DeadlineHubWorkerFactory
 }
 
@@ -41,6 +43,14 @@ class DefaultAppContainer private constructor(private val applicationContext: Co
 
     override val deadlineDetector: DeadlineDetector by lazy {
         RuleBasedDeadlineDetector()
+    }
+
+    override val notificationPipeline: NotificationIngestionPipeline by lazy {
+        NotificationIngestionPipeline(
+            candidateRepository = candidateRepository,
+            deadlineDetector = deadlineDetector,
+            clock = clock
+        )
     }
 
     override val workerFactory: DeadlineHubWorkerFactory = DeadlineHubWorkerFactory()
